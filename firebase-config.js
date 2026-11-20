@@ -9,9 +9,9 @@
    i en webapp). Det er databasens regler, der beskytter dataen.
    ========================================================== */
 window.FIREBASE_CONFIG = {
-  apiKey: "DIN_API_KEY",
-  authDomain: "DIT-PROJEKT.firebaseapp.com",
-  databaseURL: "https://DIT-PROJEKT-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId: "DIT-PROJEKT",
-  appId: "DIN_APP_ID"
+  apiKey: "AIzaSyDET-5H_xXuy-2qDtNHnJiVawC3gyk5dnc",
+  authDomain: "biblequiz-44232.firebaseapp.com",
+  databaseURL: "https://biblequiz-44232-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "biblequiz-44232",
+  appId: "1:961913515689:web:2582c32b8f1af21cec43b8"
 };
