@@ -24,6 +24,8 @@
     return a;
   };
 
+  Live.q = function (id) { return (window.QB && window.QB.byId[id]) || null; };
+
   Live.optText = function (q, lang, k) {
     var d = q[lang];
     return k === 0 ? d.a : d.w[k - 1];
@@ -128,7 +130,7 @@
       presets: { all: 'Alle niveauer', children: 'Børn', confirm: 'Konfirmander', student: 'Bibelstuderende' },
       create: 'Opret quiz',
       resume: 'Fortsæt din igangværende quiz',
-      notEnough: 'Der er for få spørgsmål i det valgte niveauinterval. Udvid intervallet.',
+      notEnough: 'Der er for få spørgsmål til dit valg (mindst 3). Vælg flere temaer, bøger eller niveauer.',
       joinAt: 'Gå til',
       enterCode: 'og indtast koden',
       orScan: 'eller scan QR-koden',
@@ -147,6 +149,18 @@
       newQuiz: 'Ny quiz',
       noAnswer: 'Ingen svarede',
       busy: 'Gør klar …',
+      themes: 'Temaer (vælg ét eller flere – ingen = alle emner)',
+      booksLimit: 'Bøger (valgfrit – ingen valgt = hele Bibelen)',
+      avail: 'Spørgsmål til rådighed',
+      kidsNote: 'Børnekirke bruger ikke niveauvalget.',
+      endQuiz: 'Afslut quiz',
+      endTitle: 'Afslut quizzen?',
+      endBody: 'Hvis niveauet er for svært, kan du afslutte nu og vise vinderne ud fra stillingen indtil videre.',
+      endShow: 'Vis vinderne nu',
+      endDelete: 'Afbryd og slet quizzen',
+      endKeep: 'Fortsæt quizzen',
+      note: 'Teologisk forklaring',
+      stale: 'Quizzen bruger nyere spørgsmål end din side. Genindlæs siden (træk ned eller tryk Ctrl+Shift+R) og deltag igen.',
       // mobil
       playTitle: 'Deltag i quizzen',
       codeLabel: 'Quizkode',
@@ -202,7 +216,7 @@
       presets: { all: 'All levels', children: 'Children', confirm: 'Confirmation class', student: 'Bible students' },
       create: 'Create quiz',
       resume: 'Resume your quiz in progress',
-      notEnough: 'There are too few questions in the chosen level range. Widen the range.',
+      notEnough: 'There are too few questions for your selection (at least 3). Pick more themes, books or levels.',
       joinAt: 'Go to',
       enterCode: 'and enter the code',
       orScan: 'or scan the QR code',
@@ -221,6 +235,18 @@
       newQuiz: 'New quiz',
       noAnswer: 'Nobody answered',
       busy: 'Getting ready …',
+      themes: 'Themes (pick one or more – none = all topics)',
+      booksLimit: 'Books (optional – none selected = whole Bible)',
+      avail: 'Questions available',
+      kidsNote: "Kids' church ignores the level setting.",
+      endQuiz: 'End quiz',
+      endTitle: 'End the quiz?',
+      endBody: 'If the level is too hard you can stop now and show the winners based on the standings so far.',
+      endShow: 'Show the winners now',
+      endDelete: 'Cancel and delete the quiz',
+      endKeep: 'Keep playing',
+      note: 'Theological note',
+      stale: 'The quiz uses newer questions than your page. Reload the page (pull down or press Ctrl+Shift+R) and join again.',
       playTitle: 'Join the quiz',
       codeLabel: 'Quiz code',
       codePh: 'Enter the code from the screen',

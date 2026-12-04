@@ -126,3 +126,27 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); ou
   .bigopts { grid-template-columns: 1fr; }
   .revinfo { grid-template-columns: 1fr; }
 }
+
+/* ----- tilføjelser: opsætning, forklaring, afslut-dialog ----- */
+.card.wide { max-width: 720px; text-align: left; }
+.card.wide h2, .card.wide .logo { text-align: center; }
+.card.wide .langtog { display: flex; width: max-content; }
+.btn.ghost { background: transparent; border: 2px solid var(--panel2); color: var(--muted); }
+.foot-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.bookbox { margin-top: 16px; border: 2px solid var(--panel2); border-radius: 12px; padding: 4px 14px 14px; }
+.bookbox summary { cursor: pointer; font-weight: 600; padding: 10px 0; }
+.bchips { display: flex; flex-wrap: wrap; gap: 6px; }
+.bchip { position: relative; }
+.bchip input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.bchip span { display: inline-block; border: 2px solid var(--panel2); border-radius: 999px; padding: 4px 11px; font-size: 0.9rem; background: #120e30; }
+.bchip input:checked + span { background: var(--accent); color: #2a2100; border-color: var(--accent); font-weight: 700; }
+.bchip input:focus-visible + span { outline: 3px solid #fff; outline-offset: 2px; }
+.availline { margin: 16px 0 0; font-weight: 700; color: var(--accent); text-align: center; }
+.availline.low { color: var(--bad); }
+.explbar { margin: 18px auto 0; max-width: 1400px; background: var(--panel); border-left: 6px solid var(--accent); border-radius: 12px; padding: 14px 20px; font-size: clamp(1rem, 1.9vw, 1.6rem); line-height: 1.35; }
+.explbar b { color: var(--accent); }
+.status .box.expl { text-align: left; font-size: 0.98rem; line-height: 1.4; }
+.modal { position: fixed; inset: 0; background: rgba(8, 5, 28, 0.78); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 50; }
+.dlg { background: var(--panel); border-radius: 18px; padding: 26px; max-width: 520px; width: 100%; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5); text-align: center; }
+.dlg h2 { font-size: 1.7rem; }
+.dlg p { color: var(--muted); }

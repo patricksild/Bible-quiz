@@ -3,7 +3,6 @@
   'use strict';
 
   var Live = window.Live;
-  var QS = window.QUESTIONS;
   var app = document.getElementById('app');
   var esc = Live.esc;
 
@@ -188,6 +187,11 @@
     else if (ph === 'final') renderFinal();
   }
 
+  function stale() {
+    app.className = 'screen center';
+    app.innerHTML = '<div class="card"><h2>' + esc(S().stale) + '</h2></div>';
+  }
+
   function renderWait() {
     var s = S();
     app.className = 'screen center';
@@ -204,7 +208,8 @@
   function renderQuestion() {
     var s = S(), i = P.st.q;
     if (!P.qs || !P.qs[i]) { app.className = 'screen center'; app.innerHTML = '<p class="muted pulse">…</p>'; return; }
-    var item = P.qs[i], qd = QS[item.i];
+    var item = P.qs[i], qd = Live.q(item.i);
+    if (!qd) return stale();
     var mine = P.myAns[i];
     var rem = P.st.start ? remaining() : P.st.dur * 1000;
     app.className = 'screen';
@@ -264,7 +269,8 @@
       app.innerHTML = '<p class="muted pulse">' + s.loadingResult + '</p>';
       return;
     }
-    var item = P.qs[i], qd = QS[item.i];
+    var item = P.qs[i], qd = Live.q(item.i);
+    if (!qd) return stale();
     var correctPos = item.o.indexOf(0);
     var correctText = Live.optText(qd, P.lang, 0);
     var ok = P.me.ok;
@@ -276,6 +282,7 @@
       (ok === true ? '<div class="gain">+' + Live.fmt(P.me.last) + ' ' + s.pts + '</div>' : '') +
       '<div class="box"><div class="muted">' + s.rightAnswer + '</div><b>' + Live.SHAPES[correctPos] + ' ' + esc(correctText) + '</b>' +
       '<div class="muted" style="margin-top:4px">' + s.readMore + ' ' + esc(Live.bookRef(qd, P.lang)) + '</div></div>' +
+      (qd[P.lang].x ? '<div class="box expl"><div class="muted">💡 ' + esc(s.note) + '</div>' + esc(qd[P.lang].x) + '</div>' : '') +
       '<div class="box"><b>' + s.place + ' ' + (P.me.rank || '–') + '</b><div class="muted">' + s.total + ': ' + Live.fmt(P.me.score) + ' ' + s.pts + '</div></div></div>';
   }
 

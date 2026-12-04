@@ -113,3 +113,94 @@ input[type="range"] { width: 100%; accent-color: var(--accent); height: 28px; }
 footer { margin-top: 28px; text-align: center; color: var(--muted); font-size: 0.82rem; }
 button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 @media (max-width: 480px) { .qtext { font-size: 1.25rem; } .tab { font-size: 0.9rem; padding: 8px 4px; } }
+
+/* ===== tilføjelser: hjem-knap, temaer, bogvalg, forklaring ===== */
+.back { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: inherit; font-weight: 600; padding: 8px 16px; border-radius: 999px; cursor: pointer; margin: 0 0 12px; box-shadow: var(--shadow); }
+.back:hover { border-color: var(--accent); }
+.tabs .tab { font-size: 0.95rem; padding: 9px 4px; }
+.themes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+.theme { display: flex; align-items: center; gap: 10px; text-align: left; border: 2px solid var(--line); background: var(--panel); color: var(--ink); font: inherit; font-weight: 600; padding: 12px; border-radius: 14px; cursor: pointer; }
+.theme .ico { font-size: 1.5rem; }
+.theme[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--panel)); }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.sel { display: block; }
+.sel span { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+.sel select { width: 100%; font: inherit; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
+.bookbox { margin-top: 16px; border: 1px solid var(--line); border-radius: 12px; padding: 4px 14px 14px; background: var(--bg); }
+.bookbox summary { cursor: pointer; font-weight: 600; padding: 10px 0; }
+.bookbox .help { margin: 0 0 10px; font-size: 0.92rem; }
+.tag.cat { border-color: var(--gold); color: var(--gold); }
+.expl { margin-top: 14px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); border-left: 4px solid var(--gold); background: var(--bg); }
+.expl b { display: block; font-size: 0.9rem; color: var(--gold); margin-bottom: 2px; }
+.expl p { margin: 0; line-height: 1.45; }
+.rev .note { color: var(--muted); font-size: 0.92rem; margin: 4px 0; }
+.kidsbanner { display: flex; align-items: center; gap: 14px; width: 100%; margin: 0 0 16px; padding: 14px 18px; border: 0; border-radius: 18px; color: #fff; font: inherit; text-align: left; cursor: pointer; background: linear-gradient(120deg, #ff7a59, #ffb02e 55%, #4cc9a7); box-shadow: 0 6px 18px rgba(255, 122, 89, 0.35); transition: transform 0.15s; }
+.kidsbanner:hover { transform: translateY(-2px) rotate(-0.4deg); }
+.kidsbanner .kb-ico { font-size: 2.4rem; }
+.kidsbanner .kb-txt { flex: 1; }
+.kidsbanner strong { display: block; font-size: 1.3rem; }
+.kidsbanner small { font-size: 0.92rem; opacity: 0.95; }
+.kidsbanner .kb-go { font-size: 2rem; opacity: 0.9; }
+
+/* ===== børnekirke: legende, farverigt udseende ===== */
+body.kids {
+  --bg: #fff4d8; --panel: #ffffff; --ink: #3a2a63; --muted: #7a6a9c; --accent: #7c4dff; --accent-ink: #fff;
+  --gold: #ff7a59; --line: #ffd9a0; --ok: #1f9d57; --ok-bg: #d9f7e6; --bad: #d6452f; --bad-bg: #ffe3dc;
+  --shadow: 0 6px 20px rgba(124, 77, 255, 0.18);
+  font-family: ui-rounded, "Arial Rounded MT Bold", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  background: radial-gradient(900px 500px at 10% -5%, #ffe0f0 0, transparent 60%), radial-gradient(900px 500px at 100% 0, #d7f3ff 0, transparent 55%), #fff4d8;
+  background-attachment: fixed;
+}
+body.kids .brand h1, body.kids .qtext, body.kids .result .big, body.kids .review h3, body.kids .testament { font-family: inherit; }
+body.kids .card { border: 3px solid #ffd9a0; border-radius: 26px; }
+body.kids .kids-hero { text-align: center; margin-bottom: 14px; }
+body.kids .kh-emoji { font-size: 2.6rem; letter-spacing: 6px; animation: bob 2.4s ease-in-out infinite; }
+body.kids .kids-hero h2 { font-size: 2rem; margin: 4px 0; color: var(--accent); }
+body.kids .kids-hero p { margin: 0; color: var(--muted); font-size: 1.05rem; }
+.kchips { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0 6px; }
+.kchip { position: relative; }
+.kchip input { position: absolute; opacity: 0; inset: 0; cursor: pointer; z-index: 1; }
+.kchip span { display: flex; align-items: center; gap: 10px; border: 3px solid var(--line); border-radius: 18px; padding: 12px; font-weight: 700; font-size: 1.02rem; background: #fffaf0; min-height: 58px; }
+.kchip i { font-style: normal; font-size: 1.7rem; }
+.kchip input:checked + span { border-color: var(--accent); background: #efe8ff; box-shadow: 0 3px 0 var(--accent); }
+.kchip input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: 2px; }
+body.kids .segbtn { border-width: 2px; border-radius: 14px; font-size: 1.1rem; }
+body.kids .btn.primary { background: linear-gradient(120deg, #7c4dff, #b04dff); border: 0; border-radius: 18px; font-size: 1.25rem; padding: 16px; box-shadow: 0 5px 0 #5a35c7; }
+body.kids .btn.primary:active { transform: translateY(3px); box-shadow: 0 2px 0 #5a35c7; }
+body.kids .back { border-width: 2px; font-size: 1.05rem; }
+body.kids .bar { height: 14px; background: #ffe9c2; }
+body.kids .bar > i { background: linear-gradient(90deg, #ffb02e, #ff7a59, #b04dff); }
+body.kids .meta { font-size: 1.1rem; font-weight: 700; }
+.qemoji { text-align: center; font-size: 4.2rem; line-height: 1.1; margin: 4px 0 6px; animation: bob 2.6s ease-in-out infinite; }
+body.kids .qtext { text-align: center; font-size: 1.6rem; font-weight: 800; }
+body.kids .options { gap: 12px; }
+body.kids .opt { border: 0; color: #fff; font-weight: 800; font-size: 1.15rem; border-radius: 20px; padding: 16px 18px; box-shadow: 0 5px 0 rgba(0, 0, 0, 0.22); transition: transform 0.1s; }
+body.kids .opt:hover:not([disabled]) { transform: translateY(-2px); }
+body.kids .opt:active:not([disabled]) { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.22); }
+body.kids .opt .k { background: rgba(255, 255, 255, 0.28); border: 0; color: #fff; width: 34px; height: 34px; font-size: 1rem; }
+body.kids .opt.o0 { background: #e21b3c; }
+body.kids .opt.o1 { background: #1368ce; }
+body.kids .opt.o2 { background: #d89e00; }
+body.kids .opt.o3 { background: #26890c; }
+body.kids .opt.correct { outline: 5px solid #fff; box-shadow: 0 0 0 9px var(--ok), 0 5px 0 rgba(0, 0, 0, 0.22); animation: pop 0.5s; }
+body.kids .opt.correct::after { content: '✓'; margin-left: auto; font-size: 1.6rem; }
+body.kids .opt.wrong { animation: shake 0.4s; opacity: 0.85; }
+body.kids .opt.wrong::after { content: '✗'; margin-left: auto; font-size: 1.6rem; }
+body.kids .opt.dim { opacity: 0.3; }
+body.kids .feedback { font-size: 1.2rem; text-align: center; border-radius: 18px; }
+body.kids .expl { border-left-width: 6px; border-radius: 16px; background: #fff8e6; }
+body.kids .expl b { color: var(--gold); font-size: 1rem; }
+body.kids .expl p { font-size: 1.05rem; }
+.kidsres .trophy { font-size: 4rem; animation: bob 2s ease-in-out infinite; }
+.kidsres h2 { font-size: 2rem; color: var(--accent); margin: 0; }
+.kidsres .big { color: var(--accent); }
+.kidsres .stars { font-size: 1.7rem; letter-spacing: 2px; margin: 10px 0; line-height: 1.4; }
+.kidsres .stars .off { filter: grayscale(1); opacity: 0.25; }
+.kidsres .stars .on { display: inline-block; animation: pop 0.6s backwards; }
+.kidsres .stars span:nth-child(2n) { animation-delay: 0.1s; }
+.kidsres .stars span:nth-child(3n) { animation-delay: 0.2s; }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes pop { 0% { transform: scale(0.7); } 60% { transform: scale(1.08); } 100% { transform: scale(1); } }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+@media (max-width: 480px) { .themes { grid-template-columns: 1fr; } .kchips { grid-template-columns: 1fr; } .tabs .tab { font-size: 0.85rem; } }
